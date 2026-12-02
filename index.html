@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anıl Demirel | Bulut Bilişim & Sistem Operatörü</title>
+<meta name="description" content="Anıl Demirel: Bulut Bilişim Operatörlüğü öğrencisi. PHP, MySQL, cPanel ve hosting yönetimi ile canlı projeler geliştiriyor.">
+<link rel="canonical" href="https://anildemirel.com/">
+<meta name="theme-color" content="#0a0f1d">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anildemirel.com/">
+<meta property="og:title" content="Anıl Demirel | Bulut Bilişim & Sistem Operatörü">
+<meta property="og:description" content="PHP ve MySQL ile canlı projeler geliştiren Bulut Bilişim Operatörlüğü öğrencisi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1d'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' fill='%235b86ff' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1d; --glass:rgba(255,255,255,.045); --glass-hi:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.1); --text:#e8ecf8; --muted:#9ba6c4;
+  --accent:#5b86ff; --accent-2:#2f55d4; --ok:#4cc38a; --warn:#e8b04a;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-head:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+  /* tip ölçeği: 13 / 14 / 16 / 18 / 20 / 32 / hero */
+  --fs-xs:13px; --fs-sm:14px; --fs-base:16px; --fs-md:18px; --fs-lg:20px;
+  --fs-xl:clamp(26px,3.4vw,32px); --fs-hero:clamp(42px,6vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--fs-base);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px 420px at 12% 6%,rgba(47,85,212,.32),transparent 70%),
+             radial-gradient(520px 380px at 92% 30%,rgba(91,134,255,.16),transparent 70%),
+             radial-gradient(560px 400px at 40% 100%,rgba(47,85,212,.18),transparent 70%)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+p,li{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(10,15,29,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--font-head);font-size:var(--fs-md);font-weight:700;letter-spacing:-.01em;text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:var(--fs-xs);font-weight:400;transition:color .15s}
+nav ul a:hover{color:var(--text)}
+
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 50px -24px rgba(0,0,0,.6)}
+
+.hero{padding:84px 0 76px;display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+h1{font-size:var(--fs-hero);line-height:1.05;font-weight:700;letter-spacing:-.04em}
+.role{margin-top:16px;font-family:var(--mono);font-size:var(--fs-md);font-weight:500;color:var(--accent);letter-spacing:0}
+.lead{margin-top:20px;color:var(--muted);font-size:var(--fs-md);line-height:1.7;max-width:48ch}
+.actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:var(--font-head);padding:12px 22px;border-radius:10px;text-decoration:none;font-size:var(--fs-base);font-weight:600;border:1px solid var(--line);background:var(--glass);transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--accent);background:var(--glass-hi)}
+.btn.primary{background:linear-gradient(180deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff;box-shadow:0 10px 30px -10px rgba(91,134,255,.7)}
+.btn.primary:hover{filter:brightness(1.1)}
+
+.term{overflow:hidden;box-shadow:0 30px 80px -30px rgba(47,85,212,.55),0 1px 0 rgba(255,255,255,.06) inset}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.18)}
+.term-bar span{margin-left:10px;color:var(--muted);font:var(--fs-xs)/1 var(--mono)}
+.term-body{padding:20px 20px 24px;font:var(--fs-sm)/1.8 var(--mono);min-height:330px}
+.ln{color:var(--text)}
+.p{color:var(--accent);margin-right:10px}
+.o{color:var(--muted);padding-left:22px}
+.o b{font-weight:400;color:var(--ok)}
+.o em{font-style:normal;color:var(--warn)}
+.gap{height:8px}
+.cur{display:inline-block;width:8px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+section{padding:72px 0}
+h2.title{font-size:var(--fs-xl);font-weight:700;letter-spacing:-.025em;margin-bottom:28px}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.project{padding:22px 22px 28px;display:flex;flex-direction:column;transition:border-color .2s}
+.project:hover{border-color:rgba(91,134,255,.5)}
+.project h3{font-size:var(--fs-lg);font-weight:700;margin-top:22px}
+.meta{color:var(--muted);font-family:var(--mono);font-size:var(--fs-xs);line-height:1.5;margin:6px 0 16px}
+.project ul{padding-left:20px;color:#c6cee6;display:grid;gap:10px;font-size:var(--fs-base);line-height:1.6}
+.project li::marker{color:var(--accent)}
+.project .link{margin-top:auto;padding-top:22px;color:var(--accent);font-family:var(--mono);font-size:var(--fs-sm);font-weight:500;text-decoration:none}
+.project .link:hover{text-decoration:underline}
+
+.pv{height:168px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(47,85,212,.25),rgba(10,15,29,.6));overflow:hidden;position:relative}
+.shop .bar{height:24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 10px;background:rgba(255,255,255,.04)}
+.shop .bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.shop .bar u{margin-left:10px;height:8px;width:90px;border-radius:4px;background:rgba(255,255,255,.12)}
+.shop .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+.shop .grid div{height:54px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.shop .grid div:nth-child(2){background:rgba(91,134,255,.28)}
+.shop .pay{position:absolute;right:12px;bottom:12px;padding:5px 12px;border-radius:8px;background:var(--accent-2);font-size:var(--fs-xs);font-weight:600}
+.nfc{display:grid;place-items:center}
+.card{width:190px;height:108px;border-radius:12px;background:linear-gradient(135deg,#1b2a66,#2f55d4);border:1px solid rgba(255,255,255,.2);padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transform:rotate(-5deg)}
+.card i{width:70px;height:7px;border-radius:4px;background:rgba(255,255,255,.7);display:block}
+.card i+i{width:46px;background:rgba(255,255,255,.35);margin-top:6px}
+.card .qr{align-self:flex-end;width:34px;height:34px;border-radius:5px;background:conic-gradient(from 90deg at 50% 50%,#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/10px 10px;opacity:.85}
+.waves{position:absolute;right:22px;top:20px;width:22px;height:22px;border:2px solid rgba(255,255,255,.4);border-radius:50%;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(45deg)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{padding:30px}
+.box>h3{font-size:var(--fs-md);font-weight:700;margin-bottom:18px}
+.group+.group{margin-top:24px}
+.group h3{font-family:var(--mono);font-size:var(--fs-xs);font-weight:500;color:var(--muted);letter-spacing:0;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-family:var(--mono);font-size:var(--fs-xs);font-weight:400}
+.edu strong{display:block;font-size:var(--fs-md);font-weight:600;line-height:1.4}
+.edu span{display:block;margin-top:6px;color:var(--muted);font-size:var(--fs-base)}
+.certs{list-style:none;display:grid;gap:14px}
+.certs li{padding-left:20px;position:relative;font-size:var(--fs-base);line-height:1.5}
+.certs li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.certs small{display:block;margin-top:3px;color:var(--muted);font-family:var(--mono);font-size:var(--fs-xs)}
+.contact{padding:30px;display:grid;gap:16px}
+.contact div{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:baseline}
+.contact span{color:var(--muted);font-family:var(--mono);font-size:var(--fs-xs)}
+.contact a,.contact p{font-size:var(--fs-md)}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line);width:fit-content;transition:color .15s,border-color .15s}
+.contact a:hover{color:var(--accent);border-color:var(--accent)}
+.contact div>:last-child{font-size:var(--fs-md)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-family:var(--mono);font-size:var(--fs-xs)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding:52px 0 40px;gap:36px}
+  .projects,.cols{grid-template-columns:1fr}
+  nav ul{gap:18px}
+  .contact div{grid-template-columns:1fr;gap:2px}
+  .term-body{font-size:var(--fs-xs);min-height:300px}
+  section{padding:56px 0}
+}
+@media (max-width:480px){nav ul li:nth-child(n+4){display:none}.box{padding:24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Ana menü">
+      <a class="brand" href="#top">Anıl Demirel</a>
+      <ul>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#beceriler">Beceriler</a></li>
+        <li><a href="#egitim">Eğitim</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Anıl Demirel</h1>
+      <p class="role">Bulut Bilişim & Sistem Operatörü</p>
+      <p class="lead">Bulut bilişim ve sanallaştırma okuyorum, öğrendiklerimi canlı projelerde uyguluyorum. PHP ve MySQL ile site geliştiriyor; hosting, yedekleme, güvenlik ve ödeme entegrasyonunu baştan sona kendim yönetiyorum.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projeler">Projelerimi gör</a>
+        <a class="btn" href="#iletisim">İletişime geç</a>
+      </div>
+    </div>
+
+    <div class="glass term" role="img" aria-label="Terminal çıktısı: Anıl Demirel, Bulut Bilişim ve Sistem Operatörü. Zevoria e-ticaret sitesi çalışıyor, PayTR entegrasyonu tamamlandı ve canlıya alma bekliyor.">
+      <div class="term-bar"><i></i><i></i><i></i><span>anil@zevoria: ~</span></div>
+      <div class="term-body" id="term">
+        <div class="ln"><span class="p">$</span><span class="c">whoami</span></div>
+        <div class="o">anil demirel</div>
+        <div class="gap"></div>
+        <div class="ln"><span class="p">$</span><span class="c">cat rol.txt</span></div>
+        <div class="o">Bulut Bilişim &amp; Sistem Operatörü</div>
+        <div class="gap"></div>
+        <div class="ln"><span class="p">$</span><span class="c">systemctl status zevoria</span></div>
+        <div class="o"><b>●</b> zevoria.com.tr: etkin (çalışıyor)</div>
+        <div class="gap"></div>
+        <div class="ln"><span class="p">$</span><span class="c">paytr --durum</span></div>
+        <div class="o"><em>●</em> entegrasyon tamam, canlıya alma bekliyor</div>
+        <div class="gap"></div>
+        <div class="ln"><span class="p">$</span><span class="c">ls projeler/</span></div>
+        <div class="o">zevoria-eticaret &nbsp; nfc-kartvizit</div>
+        <div class="gap"></div>
+        <div class="ln"><span class="p">$</span><span class="cur"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="projeler">
+    <div class="wrap">
+      <h2 class="title">İş deneyimi ve projeler</h2>
+      <div class="projects">
+        <article class="glass project">
+          <div class="pv shop" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i><u></u></div>
+            <div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <span class="pay">PayTR</span>
+          </div>
+          <h3>Zevoria e-ticaret sitesi</h3>
+          <p class="meta">Web geliştirme ve sistem yönetimi, 2026 – devam ediyor</p>
+          <ul>
+            <li>PHP ve MySQL ile kurgulanan sitenin kurulum, yayına alma ve bakım süreçlerini yürüttüm.</li>
+            <li>cPanel üzerinden hosting yapılandırması, alan adı yönlendirmesi ve veritabanı yedeklemesini yönetiyorum.</li>
+            <li>PayTR ödeme entegrasyonunu tamamladım; canlıya alma adımı henüz yapılmadı.</li>
+            <li>Sunucu ve dosya erişim izinlerini yapılandırarak temel güvenliği sağlıyorum.</li>
+          </ul>
+          <a class="link" href="https://www.zevoria.com.tr" target="_blank" rel="noopener">www.zevoria.com.tr adresini aç</a>
+        </article>
+
+        <article class="glass project">
+          <div class="pv nfc" aria-hidden="true">
+            <span class="waves"></span>
+            <div class="card"><div><i></i><i></i></div><span class="qr"></span></div>
+          </div>
+          <h3>NFC destekli dijital kartvizit</h3>
+          <p class="meta">Web ve NFC uygulama geliştirme, 2026</p>
+          <ul>
+            <li>NFC ve QR kod ile iletişim bilgilerinin tek dokunuşla paylaşılmasını sağlayan web platformunu geliştirdim.</li>
+            <li>PHP ve MySQL altyapısıyla dinamik kullanıcı profili ve yönetim panelini kurguladım.</li>
+            <li>Kart okuma ve yönlendirme mimarisini tasarlayarak her karta özel profil sayfası oluşturdum.</li>
+          </ul>
+          <a class="link" href="https://www.zevoriakartvizit.com" target="_blank" rel="noopener">www.zevoriakartvizit.com adresini aç</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="beceriler" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="title">Beceriler</h2>
+      <div class="glass box">
+        <div class="group">
+          <h3>Sistem ve altyapı</h3>
+          <div class="tags">
+            <span class="tag">Linux & Sanallaştırma</span>
+            <span class="tag">Bulut Bilişim & Ağ Temelleri</span>
+            <span class="tag">cPanel & Hosting Yönetimi</span>
+            <span class="tag">Sunucu & Dosya İzni Güvenliği</span>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Geliştirme ve entegrasyon</h3>
+          <div class="tags">
+            <span class="tag">Veritabanı Yönetimi (MySQL)</span>
+            <span class="tag">Ödeme Entegrasyonu (PayTR)</span>
+            <span class="tag">NFC & QR Kod Entegrasyonu</span>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Programlama dilleri</h3>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Python</span>
+            <span class="tag">HTML5 & CSS3</span>
+            <span class="tag">C# / C++ (ders düzeyinde)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="egitim" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="title">Eğitim ve sertifikalar</h2>
+      <div class="cols">
+      <div class="glass box edu">
+        <h3>Eğitim</h3>
+        <strong>Mehmet Akif Ersoy Üniversitesi (MAKÜ)</strong>
+        <span>Bulut Bilişim Operatörlüğü<br>2025 – devam ediyor</span>
+      </div>
+      <div class="glass box">
+        <h3>Sertifikalar</h3>
+        <ul class="certs">
+          <li>Dijital Dönüşüm Uzmanlığı Temel Eğitimi <small>MAKÜ BGM</small></li>
+          <li>Yapay Zekâ ve Bulut Teknolojileri <small>BTK Akademi</small></li>
+          <li>Ağ Temelleri <small>BTK Akademi</small></li>
+          <li>Sıfırdan İleri Seviye Python Programlama <small>BTK Akademi</small></li>
+          <li>HTML5 ile Web Geliştirme <small>BTK Akademi</small></li>
+        </ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="title">İletişim</h2>
+      <div class="glass contact">
+        <div><span>E-posta</span><a href="mailto:anildemirel653@gmail.com">anildemirel653@gmail.com</a></div>
+        <div><span>Telefon</span><a href="tel:+905519399802">0551 939 98 02</a></div>
+        <div><span>Konum</span>Adana, Türkiye</div>
+        <div><span>Web siteleri</span><p><a href="https://zevoria.com.tr" target="_blank" rel="noopener">zevoria.com.tr</a> &nbsp; <a href="https://zevoriakartvizit.com" target="_blank" rel="noopener">zevoriakartvizit.com</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yil">2026</span> Anıl Demirel</div></footer>
+
+<script>
+(function(){
+  document.getElementById("yil").textContent=new Date().getFullYear();
+  var body=document.getElementById("term");
+  if(!body||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var nodes=Array.prototype.slice.call(body.children);
+  var cmds=body.querySelectorAll(".c");
+  var texts=Array.prototype.map.call(cmds,function(c){return c.textContent});
+  nodes.forEach(function(n){n.style.visibility="hidden"});
+  cmds.forEach(function(c){c.textContent=""});
+  var i=0;
+  function show(n){n.style.visibility="visible"}
+  function step(){
+    if(i>=nodes.length)return;
+    var n=nodes[i];
+    var c=n.querySelector(".c");
+    if(!c){show(n);i++;setTimeout(step,n.className==="gap"?60:260);return}
+    show(n);
+    var t=texts[Array.prototype.indexOf.call(cmds,c)],k=0;
+    (function type(){
+      c.textContent=t.slice(0,++k);
+      if(k<t.length){setTimeout(type,45)}else{i++;setTimeout(step,300)}
+    })();
+  }
+  setTimeout(step,500);
+})();
+</script>
+</body>
+</html>
